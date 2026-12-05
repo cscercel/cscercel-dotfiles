@@ -16,19 +16,19 @@ vim.o.laststatus = 3
 -- Mode -> { label, color }. Keys are the first character of vim.fn.mode(),
 -- so variants like 'no', 'nt', 'ic', 'Rv' collapse into n, i, R.
 local modes = {
-    n       = { 'N', c.love },
+    n       = { 'N', c.rose },
     i       = { 'I', c.foam },
     v       = { 'v', c.iris },
     V       = { 'V', c.iris },
     ['\22'] = { 'B', c.iris }, -- Ctrl-v (visual block)
-    s       = { 'S', c.rose },
-    S       = { 'S', c.rose },
-    ['\19'] = { 'S', c.rose }, -- Ctrl-s (select block)
-    c       = { 'C', c.gold },
+    s       = { 'S', c.iris },
+    S       = { 'S', c.iris },
+    ['\19'] = { 'S', c.iris }, -- Ctrl-s (select block)
+    c       = { 'C', c.love },
     R       = { 'R', c.pine },
     r       = { 'R', c.pine },
-    ['!']   = { '!', c.love },
-    t       = { 'T', c.love },
+    ['!']   = { '!', c.gold },
+    t       = { 'T', c.gold },
 }
 
 -- Precomputed statusline fragments per mode: '%#StlMode_<byte>#' .. ' X '
