@@ -1,3 +1,4 @@
+-- From TJDevries dotfiles
 local set = vim.opt_local
 
 -- Set local settings for terminal buffers
