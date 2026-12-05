@@ -3,9 +3,6 @@ return {
     lazy = false,
 
     config = function()
-        -- Remove LSP from statusline and add fugitive branch
-        vim.o.statusline = "%<%f %h%w%m%r%=%{FugitiveHead()} %l,%c%V"
-
         -- from ThePrimeagen dotfiles
         vim.keymap.set("n", "<leader>gs", vim.cmd.Git)
 

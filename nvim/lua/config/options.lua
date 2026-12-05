@@ -38,12 +38,5 @@ vim.g.omni_sql_no_default_maps = 1
 -- Don't have `o` add a comment
 vim.opt.formatoptions:remove "o"
 
--- Check for changes more often (tmux fix)
+-- auto reload files changes outside of vim
 vim.o.autoread = true
-vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "TermLeave" }, {
-    callback = function()
-        if vim.fn.mode() ~= "c" then
-            vim.cmd("checktime")
-        end
-    end,
-})
