@@ -79,7 +79,7 @@ function _G.Statusline()
         branch(),
         ft, '  ',
         enc, '  ',
-        '%l:%c  %p%% ',
+        '%l:%c  %p%%',
     })
 end
 
