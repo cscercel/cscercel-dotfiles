@@ -11,6 +11,8 @@ local c = {
     iris    = '#c4a7e7',
 }
 
+vim.o.laststatus = 3
+
 -- Mode -> { label, color }. Keys are the first character of vim.fn.mode(),
 -- so variants like 'no', 'nt', 'ic', 'Rv' collapse into n, i, R.
 local modes = {
@@ -40,8 +42,8 @@ local function set_hl(name, opts)
 end
 
 local function setup_highlights()
-    set_hl('StatusLine', { fg = c.subtle })
-    set_hl('StatusLineNC', { fg = c.muted })
+    set_hl('StatusLine', { fg = c.subtle, bg = c.surface })
+    set_hl('StatusLineNC', { fg = c.muted, bg = c.surface })
     set_hl('StlSubtle', { fg = c.subtle })
     for key, m in pairs(modes) do
         set_hl('StlMode_' .. key:byte(), { fg = c.surface, bg = m[2], bold = true })
