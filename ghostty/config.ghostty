@@ -15,6 +15,9 @@ confirm-close-surface = false
 # Disable bell
 bell-features = false
 
+# Disable scrollbar
+scrollbar = never
+
 # Cursor
 shell-integration-features = no-cursor
 cursor-style = block
