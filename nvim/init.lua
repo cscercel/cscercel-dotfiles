@@ -1,6 +1,5 @@
 require('config.options')
 require('config.keybinds')
 require('config.statusline')
-require('config.runner')
 require('config.terminal')
 require('config.lazy')
