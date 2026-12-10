@@ -91,7 +91,19 @@
 (setq create-lockfiles nil)
 
 ;; Disable weird stuff
-(remove-hook 'doom-first-buffer-hook #'smartparens-global-mode)
+(setq doom-modeline-support-imenu nil
+      show-help-function nil
+      mouse-highlight nil)
 
 ;; Projectile projects discovery thingy
 (setq projectile-project-search-path '("/home/melvin/projects"))
+
+;; disable diagnostics
+(after! eglot
+  (setq eglot-code-action-indications nil))
+
+(setq eglot-stay-out-of '(flymake))
+(advice-add 'flymake-mode :override #'ignore)
+
+(after! doom-modeline
+  (doom-modeline-def-segment check ""))
