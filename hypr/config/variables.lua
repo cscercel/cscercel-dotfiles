@@ -3,7 +3,7 @@
 TERMINAL        = "ghostty"
 FILE_MANAGER    = "dolphin"
 BROWSER         = "zen-browser"
-EDITOR          = "nvim"
+EDITOR          = "emacs"
 
 -- Monitors
 MONITOR1        = ""
