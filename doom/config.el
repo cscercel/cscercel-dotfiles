@@ -93,6 +93,9 @@
 ;; Disable lock files (.#filename)
 (setq create-lockfiles nil)
 
+;; disable bar left of numbers (don't need it)
+(set-fringe-mode 0)
+
 ;; Disable weird stuff
 (setq doom-modeline-support-imenu nil
       doom-modeline-lsp-icon nil
@@ -102,18 +105,35 @@
 ;; Projectile projects discovery thingy
 (setq projectile-project-search-path '("/home/melvin/projects"))
 
-;; remove LSP delay
-(after! flycheck (setq flycheck-idle-change-delay 0.1))
-(after! lsp-mode
-  (setq lsp-idle-delay 0.1)
-  :custom
-  (setq lsp-completion-enable-additional-text-edit t)
-  (setq lsp-modeline-code-actions-enable t)
-  )
-
 ;; disable diagnostics
 (after! lsp-mode
   (setq lsp-diagnostics-provider :none
+        lsp-enable-symbol-highlighting nil
+        lsp-ui-doc-enable nil
         lsp-modeline-diagnostics-enable nil
         lsp-modeline-code-actions-enable nil
+        lsp-eldoc-enable-hover nil
         lsp-ui-sideline-enable nil))
+
+;; completion
+(setq lsp-completion-enable nil)
+(with-eval-after-load 'company
+  ;; Automatic popup
+  (setq company-idle-delay 0.1)
+
+  ;; Current-buffer words only
+  (setq company-backends '(company-dabbrev))
+
+  ;; Navigation
+  (define-key company-active-map (kbd "C-n")
+              #'company-select-next)
+  (define-key company-active-map (kbd "C-p")
+              #'company-select-previous)
+
+  ;; Accept with y
+  (define-key company-active-map (kbd "C-y")
+              #'company-complete-selection)
+
+  ;; Disable TAB completion
+  (define-key company-active-map (kbd "TAB") nil)
+  (define-key company-active-map (kbd "<tab>") nil))
