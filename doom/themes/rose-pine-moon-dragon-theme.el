@@ -107,19 +107,19 @@
    (region          overlay)  ; visual selection
    (vertical-bar    surface)  ; window split
 
-   (comments        muted)
+   (comments        subtle)
    (doc-comments    muted)
 
    (builtin         pine)
-   (constants       iris)
-   (functions       pine)
+   (constants       gold)
+   (functions       iris)
    (keywords        pine)
-   (methods         foam)
-   (numbers         rose)
-   (operators       gold)
+   (methods         iris)
+   (numbers         gold)
+   (operators       subtle)
    (strings         gold)
-   (type            rose)
-   (variables       iris)
+   (type            foam)
+   (variables       text)
 
    (error           love)
    (success         foam)
@@ -133,11 +133,11 @@
    ;; Modeline
    (modeline-bg                 bottomline)
    (modeline-fg                 text)
-   (modeline-bg-alt             overlay)
-   (modeline-fg-alt             text) ; should this be darker or lighter?
-   (modeline-bg-inactive        base)
+   (modeline-bg-alt             bottomline)
+   (modeline-fg-alt             text)
+   (modeline-bg-inactive        bottomline)
    (modeline-fg-inactive        subtle)
-   (modeline-bg-inactive-alt    base)
+   (modeline-bg-inactive-alt    bottomline)
    (modeline-fg-inactive-alt    subtle)
    (modeline-pad
     (when rose-pine-moon-dragon-padded-modeline
@@ -147,11 +147,11 @@
   (
    ;; Font
    ((font-lock-comment-face &override)
-    :slant 'italic
+    :slant 'normal
     :background (if rose-pine-moon-dragon-brighter-comments (doom-blend teal base 0.07)))
    ((font-lock-type-face &override) :slant 'normal)
    ((font-lock-builtin-face &override) :slant 'normal)
-   ((font-lock-function-name-face &override) :foreground type)
+   ((font-lock-function-name-face &override) :foreground rose)
    ((font-lock-keyword-face &override) :weight 'normal)
    ((font-lock-constant-face &override) :weight 'normal)
 

@@ -32,6 +32,9 @@
 ;; There are two ways to load a theme. Both assume the theme is installed and
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
+(setq doom-themes-enable-bold nil
+      doom-themes-enable-italic nil)
+
 (setq doom-theme 'rose-pine-moon-dragon)
 ;; Specify both a dark and light theme, like so and Doom will choose which one
 ;; to load based on your system light/dark setting:
@@ -92,18 +95,25 @@
 
 ;; Disable weird stuff
 (setq doom-modeline-support-imenu nil
+      doom-modeline-lsp-icon nil
       show-help-function nil
       mouse-highlight nil)
 
 ;; Projectile projects discovery thingy
 (setq projectile-project-search-path '("/home/melvin/projects"))
 
+;; remove LSP delay
+(after! flycheck (setq flycheck-idle-change-delay 0.1))
+(after! lsp-mode
+  (setq lsp-idle-delay 0.1)
+  :custom
+  (setq lsp-completion-enable-additional-text-edit t)
+  (setq lsp-modeline-code-actions-enable t)
+  )
+
 ;; disable diagnostics
-(after! eglot
-  (setq eglot-code-action-indications nil))
-
-(setq eglot-stay-out-of '(flymake))
-(advice-add 'flymake-mode :override #'ignore)
-
-(after! doom-modeline
-  (doom-modeline-def-segment check ""))
+(after! lsp-mode
+  (setq lsp-diagnostics-provider :none
+        lsp-modeline-diagnostics-enable nil
+        lsp-modeline-code-actions-enable nil
+        lsp-ui-sideline-enable nil))
