@@ -132,9 +132,9 @@
    ;; Other categories
    ;; Modeline
    (modeline-bg                 bottomline)
-   (modeline-fg                 text)
+   (modeline-fg                 subtle)
    (modeline-bg-alt             bottomline)
-   (modeline-fg-alt             text)
+   (modeline-fg-alt             subtle)
    (modeline-bg-inactive        bottomline)
    (modeline-fg-inactive        subtle)
    (modeline-bg-inactive-alt    bottomline)
@@ -176,7 +176,10 @@
     :foreground (if rose-pine-moon-dragon-brighter-modeline text subtle))
 
    ;; Company
-   (company-tooltip-selection :background blue :foreground muted)
+   (company-tooltip :background base :foreground muted)
+   (company-tooltip-common :foreground text :distant-foreground base)
+   (company-tooltip-search :foreground text)
+   (company-tooltip-selection :background base :foreground text)
 
    ;; CSS mode <built-in> / scss-mode
    (css-proprietary-property :foreground orange)
@@ -184,11 +187,11 @@
    (css-selector             :foreground green)
 
    ;; Doom mode line
-   (doom-modeline-bar :background green) ; The line to the left
-   (doom-modeline-evil-emacs-state  :foreground magenta)  ; The dot color when in emacs mode
-   (doom-modeline-evil-normal-state :foreground green)    ; The dot color when in normal mode
+   (doom-modeline-bar :background bottomline) ; The line to the left
+   (doom-modeline-evil-emacs-state  :foreground red)  ; The dot color when in emacs mode
+   (doom-modeline-evil-normal-state :foreground pink)    ; The dot color when in normal mode
    (doom-modeline-evil-visual-state :foreground magenta)  ; The dot color when in visual mode
-   (doom-modeline-evil-insert-state :foreground orange)   ; The dot color when in insert mode
+   (doom-modeline-evil-insert-state :foreground cyan)   ; The dot color when in insert mode
 
    ;; Helm
    (helm-selection :foreground base :weight 'bold :background blue)

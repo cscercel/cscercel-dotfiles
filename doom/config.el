@@ -96,6 +96,10 @@
 ;; disable bar left of numbers (don't need it)
 (set-fringe-mode 0)
 
+;; Quit without prompt
+(setq confirm-kill-emacs nil)
+(setq confirm-kill-processes nil)
+
 ;; Disable weird stuff
 (setq doom-modeline-support-imenu nil
       doom-modeline-lsp-icon nil
