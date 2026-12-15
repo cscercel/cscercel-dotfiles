@@ -84,4 +84,3 @@ function _G.Statusline()
 end
 
 vim.o.statusline = '%!v:lua.Statusline()'
-vim.o.showmode = false
