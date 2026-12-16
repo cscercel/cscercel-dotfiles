@@ -14,6 +14,12 @@ return {
                     results_title = "",
                     preview_title = "",
                 },
+                git_files = {
+                    theme = "ivy",
+                    prompt_title = "",
+                    results_title = "",
+                    preview_title = "",
+                },
                 live_grep = {
                     theme = "ivy",
                     prompt_title = "",
@@ -32,13 +38,19 @@ return {
                     results_title = "",
                     preview_title = "",
                 },
-                git_status = {
+                grep_string = {
                     theme = "ivy",
                     prompt_title = "",
                     results_title = "",
                     preview_title = "",
                 },
                 help_tags = {
+                    theme = "ivy",
+                    prompt_title = "",
+                    results_title = "",
+                    preview_title = "",
+                },
+                current_buffer_fuzzy_find = {
                     theme = "ivy",
                     prompt_title = "",
                     results_title = "",
@@ -53,16 +65,17 @@ return {
             },
         }
         local builtin = require('telescope.builtin')
-        vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
-        vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
-        vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
-        vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
+        vim.keymap.set('n', '<leader><leader>', builtin.find_files)
+        vim.keymap.set('n', '<leader>ff', builtin.git_files)
+        vim.keymap.set('n', '<leader>fg', builtin.live_grep)
+        vim.keymap.set('n', '<leader>fb', builtin.buffers)
+        vim.keymap.set('n', '<leader>fh', builtin.help_tags)
+        vim.keymap.set('n', '<leader>fs', builtin.grep_string)
+        vim.keymap.set("n", "<leader>/", builtin.current_buffer_fuzzy_find)
+        vim.keymap.set('n', '<leader>ft', builtin.quickfix)
 
         vim.keymap.set('n', '<leader>fd', function()
             builtin.diagnostics({ bufnr = 0 })
-        end, { desc = 'Telescope diagnostics' })
-
-        vim.keymap.set('n', '<leader>ft', builtin.quickfix, { desc = 'Telescope quickfix' })
-        vim.keymap.set('n', '<leader>fs', builtin.git_status, { desc = 'Telescope git status' })
+        end)
     end
 }
