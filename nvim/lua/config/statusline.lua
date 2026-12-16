@@ -47,6 +47,7 @@ local function setup_highlights()
     set_hl('StlSubtle', { fg = c.subtle })
     for key, m in pairs(modes) do
         set_hl('StlMode_' .. key:byte(), { fg = c.surface, bg = m[2], bold = true })
+        set_hl('StlBar_' .. key:byte(), { fg = m[2] })
     end
 end
 
@@ -60,14 +61,19 @@ local function branch()
     return head ~= '' and (head .. '  ') or ''
 end
 
+local mode_bar = {}
+for key in pairs(modes) do
+    mode_bar[key] = '%#StlBar_' .. key:byte() .. '#▊'
+end
+
 function _G.Statusline()
-    -- Inactive windows get a plain, dim version
     if vim.g.statusline_winid ~= vim.api.nvim_get_current_win() then
         return '%#StatusLineNC# %f %m%r%=%l:%c '
     end
 
     local key  = vim.fn.mode():sub(1, 1)
     local mode = mode_hl[key] or mode_hl.n
+    local bar  = mode_bar[key] or mode_bar.n
 
     local enc  = (vim.bo.fileencoding ~= '' and vim.bo.fileencoding or vim.o.encoding):upper()
     local ft   = vim.bo.filetype ~= '' and vim.bo.filetype or 'none'
@@ -79,7 +85,8 @@ function _G.Statusline()
         branch(),
         ft, '  ',
         enc, '  ',
-        '%l:%c  %p%%',
+        '%l:%c  %p%% ',
+        bar,
     })
 end
 
