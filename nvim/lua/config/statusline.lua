@@ -102,7 +102,6 @@ function _G.Statusline()
 
     local enc = (vim.bo.fileencoding ~= '' and vim.bo.fileencoding or vim.o.encoding):upper()
     local ft  = vim.bo.filetype ~= '' and vim.bo.filetype or 'none'
-    local ff  = vim.bo.fileformat
 
     return table.concat({
         bar,
@@ -111,9 +110,8 @@ function _G.Statusline()
         '%<%f %m%r%h%w', '  ',
         '%l:%c  %p%%',
         '%=',
-        ft_icon(), ft, '  ',
         enc, '  ',
-        ff, '  ',
+        ft_icon(), ft, '  ',
         branch(),
         bar,
     })
