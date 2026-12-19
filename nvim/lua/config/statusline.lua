@@ -105,7 +105,7 @@ function _G.Statusline()
 
     return table.concat({
         bar,
-        '%#StlSubtle# ',
+        '%#StlSubtle#  ',
         filesize(),
         '%<%f %m%r%h%w', '  ',
         '%l:%c  %p%%',
