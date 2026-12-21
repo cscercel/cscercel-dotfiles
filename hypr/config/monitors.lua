@@ -8,8 +8,16 @@
 -- })
 
 hl.monitor({
-    output    = MONITOR1,
+    output   = MONITOR1,
+    mode     = "preferred",
+    position = "auto",
+    scale    = "auto",
+})
+
+hl.monitor({
+    output    = MONITOR2,
     mode      = "preferred",
     position  = "auto",
     scale     = "auto",
+    transform = 3,
 })

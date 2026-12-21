@@ -34,8 +34,7 @@ return {
                 }):find()
         end
 
-        vim.keymap.set("n", "<C-e>", function() toggle_telescope(harpoon:list()) end,
-            { desc = "Open harpoon window" })
+        vim.keymap.set("n", "<C-e>", function() toggle_telescope(harpoon:list()) end)
 
         vim.keymap.set("n", "<leader>a", function() harpoon:list():add() end)
 
@@ -46,7 +45,7 @@ return {
         for i = 1, 9 do
             vim.keymap.set("n", "<leader>" .. i, function()
                 harpoon:list():select(i)
-            end, { desc = "Harpoon to file " .. i })
+            end)
         end
     end
 }

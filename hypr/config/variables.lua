@@ -6,10 +6,10 @@ BROWSER         = "zen-browser"
 EDITOR          = "nvim"
 
 -- Monitors
-MONITOR1        = ""
-MONITOR2        = ""
+MONITOR1        = "DP-2"
+MONITOR2        = "DP-3"
 MONITOR3        = ""
 PRIMARY_MONITOR = MONITOR1
 
 -- Workspaces
-NUM_WPM         = 9 -- Number of workspaces per monitor (Max 10)
+NUM_WPM         = 10 -- Number of workspaces per monitor (Max 10)
