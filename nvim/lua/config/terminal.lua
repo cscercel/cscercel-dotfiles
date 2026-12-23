@@ -41,5 +41,5 @@ local toggle_terminal = function()
     end
 end
 
-vim.api.nvim_create_user_command("ToggleTerminal", toggle_terminal, {}) -- rename if you like
+vim.api.nvim_create_user_command("ToggleTerminal", toggle_terminal, {})
 vim.keymap.set("n", "<leader>tt", toggle_terminal)
