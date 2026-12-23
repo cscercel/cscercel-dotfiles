@@ -10,7 +10,7 @@ return {
         },
 
         sources = {
-            default = { "buffer" },
+            default = { "lsp", "buffer" },
         },
     },
 }

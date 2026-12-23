@@ -1,6 +1,6 @@
 -- Rose Pine Moon accents on a Kanagawa Dragon background
 local c = {
-    surface = '#1D1C19',
+    surface = '#1d1c19',
     muted   = '#6e6a86',
     subtle  = '#908caa',
     love    = '#eb6f92',

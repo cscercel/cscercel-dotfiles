@@ -6,64 +6,40 @@ return {
         { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' }
     },
     config = function()
+        -- Apply ivy theme to every pickers selected
+        local ivy = {
+            theme = "ivy",
+            prompt_title = "",
+            results_title = "",
+            preview_title = "",
+        }
+
+        local actions = require("telescope.actions")
+
         require('telescope').setup {
-            pickers = {
-                find_files = {
-                    theme = "ivy",
-                    prompt_title = "",
-                    results_title = "",
-                    preview_title = "",
-                },
-                git_files = {
-                    theme = "ivy",
-                    prompt_title = "",
-                    results_title = "",
-                    preview_title = "",
-                },
-                live_grep = {
-                    theme = "ivy",
-                    prompt_title = "",
-                    results_title = "",
-                    preview_title = "",
-                },
-                buffers = {
-                    theme = "ivy",
-                    prompt_title = "",
-                    results_title = "",
-                    preview_title = "",
-                },
-                diagnostics = {
-                    theme = "ivy",
-                    prompt_title = "",
-                    results_title = "",
-                    preview_title = "",
-                },
-                grep_string = {
-                    theme = "ivy",
-                    prompt_title = "",
-                    results_title = "",
-                    preview_title = "",
-                },
-                help_tags = {
-                    theme = "ivy",
-                    prompt_title = "",
-                    results_title = "",
-                    preview_title = "",
-                },
-                current_buffer_fuzzy_find = {
-                    theme = "ivy",
-                    prompt_title = "",
-                    results_title = "",
-                    preview_title = "",
-                },
-                quickfix = {
-                    theme = "ivy",
-                    prompt_title = "",
-                    results_title = "",
-                    preview_title = "",
+            defaults = {
+                mappings = {
+                    i = {
+                        ["<esc>"] = actions.close,
+                        ["<C-u>"] = false,
+                        ["<C-j>"] = actions.move_selection_next,
+                        ["<C-k>"] = actions.move_selection_previous,
+                    },
                 },
             },
+            pickers = {
+                find_files = ivy,
+                git_files = ivy,
+                live_grep = ivy,
+                buffers = ivy,
+                diagnostics = ivy,
+                grep_string = ivy,
+                help_tags = ivy,
+                current_buffer_fuzzy_find = ivy,
+                quickfix = ivy,
+            },
         }
+
         local builtin = require('telescope.builtin')
         vim.keymap.set('n', '<leader><leader>', builtin.find_files)
         vim.keymap.set('n', '<leader>ff', builtin.git_files)

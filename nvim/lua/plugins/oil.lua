@@ -13,6 +13,7 @@ return {
                     show_hidden = true,
                 },
                 watch_for_changes = true,
+                skip_confirm_for_simple_edits = true,
             }
 
             -- Open parent directory in current window

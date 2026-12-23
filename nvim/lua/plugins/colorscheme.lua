@@ -15,7 +15,7 @@ return {
                     moon = {
                         base = "#181616",
                         surface = "#181616",
-                        overlay = "#181616",
+                        overlay = "#322c35",
                     },
                 },
                 highlight_groups = {
