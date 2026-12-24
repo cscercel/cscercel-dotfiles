@@ -7,17 +7,22 @@ return {
     },
     config = function()
         -- Apply ivy theme to every pickers selected
-        local ivy = {
-            theme = "ivy",
-            prompt_title = "",
-            results_title = "",
-            preview_title = "",
-        }
+        local function custom_ivy(title)
+            return {
+                theme = "ivy",
+                prompt_title = "",
+                results_title = "",
+                preview_title = "",
+                prompt_prefix = "[" .. title .. "] ",
+                layout_config = { height = 0.3 },
+            }
+        end
 
         local actions = require("telescope.actions")
 
         require('telescope').setup {
             defaults = {
+                preview = false,
                 mappings = {
                     i = {
                         ["<esc>"] = actions.close,
@@ -28,15 +33,15 @@ return {
                 },
             },
             pickers = {
-                find_files = ivy,
-                git_files = ivy,
-                live_grep = ivy,
-                buffers = ivy,
-                diagnostics = ivy,
-                grep_string = ivy,
-                help_tags = ivy,
-                current_buffer_fuzzy_find = ivy,
-                quickfix = ivy,
+                find_files = custom_ivy("Find Files"),
+                git_files = custom_ivy("Git Files"),
+                live_grep = custom_ivy("Live Grep"),
+                buffers = custom_ivy("Buffers"),
+                diagnostics = custom_ivy("Diagnostics"),
+                grep_string = custom_ivy("Grep String"),
+                help_tags = custom_ivy("Help Tags"),
+                current_buffer_fuzzy_find = custom_ivy("Search Buffer"),
+                quickfix = custom_ivy("Quickfix"),
             },
         }
 
