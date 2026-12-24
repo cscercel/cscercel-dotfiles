@@ -23,6 +23,8 @@ return {
         require('telescope').setup {
             defaults = {
                 preview = false,
+                selection_caret = "",
+                entry_prefix = "",
                 mappings = {
                     i = {
                         ["<esc>"] = actions.close,
