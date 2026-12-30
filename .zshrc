@@ -25,9 +25,8 @@ eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 
 source <(fzf --zsh)
-export FZF_TMUX_OPTS="-d 50%"
-export FZF_DEFAULT_OPTS='--height 50% --tmux bottom,50% --layout default --border top'
-export FZF_CTRL_T_OPTS="--preview 'bat --style=numbers --color=always --line-range :500 {}'"
+export FZF_TMUX_OPTS="-d 30%"
+export FZF_DEFAULT_OPTS='--height 30% --tmux bottom,30% --layout reverse'
 export BAT_THEME="Rose-Pine-Moon-Dragon"
 
 # Aliases
