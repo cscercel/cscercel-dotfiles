@@ -14,6 +14,7 @@ return {
                 auto_show = false,
                 draw = {
                     columns = {
+                        { "kind_icon" },
                         { "label" },
                         { "kind" }
                     },
