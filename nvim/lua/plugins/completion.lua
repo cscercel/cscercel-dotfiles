@@ -9,8 +9,21 @@ return {
             nerd_font_variant = "mono",
         },
 
+        completion = {
+            menu = {
+                auto_show = false,
+                draw = {
+                    columns = {
+                        { "label" },
+                        { "kind" }
+                    },
+                }
+            },
+
+        },
+
         sources = {
-            default = { "buffer" },
+            default = { "lsp", "buffer" },
         },
     },
 }
